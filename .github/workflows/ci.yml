@@ -111,11 +111,11 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/base" "$BASE_SHA"
           before=$(nix build \
             "$RUNNER_TEMP/base#darwinConfigurations.mac-2026.config.system.build.toplevel" \
-            --no-link --print-out-paths)
+            --out-link "$RUNNER_TEMP/before" --print-out-paths)
           git checkout --detach "$HEAD_SHA"
           after=$(nix build \
             '.#darwinConfigurations.mac-2026.config.system.build.toplevel' \
-            --no-link --print-out-paths)
+            --out-link "$RUNNER_TEMP/after" --print-out-paths)
           nix store diff-closures "$before" "$after" > "$RUNNER_TEMP/closure-diff.txt"
           {
             echo '## System package changes'
