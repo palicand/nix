@@ -6,26 +6,26 @@
 }:
 
 let
-  version = "2.1.333";
+  version = "2.1.334";
 
   baseUrl = "https://downloads.claude.ai/claude-code-releases";
 
   sources = {
     aarch64-darwin = {
       url = "${baseUrl}/${version}/darwin-arm64/claude";
-      sha256 = "f6e6e83714cb7d73c65e2235e1df6a008f44e4668b3cfecc1dea9631c8159d12";
+      sha256 = "99400f510692e6ff7ce1a5b816c2e88ad5ac8f67e4aac6dfca57d3ac6f6a127d";
     };
     x86_64-darwin = {
       url = "${baseUrl}/${version}/darwin-x64/claude";
-      sha256 = "af29ea4396d01a149c6ac30353f7921a6768615c9193f0ece89cf43238334d0b";
+      sha256 = "43556d67d6755a222191954ea4f76c8059a0f39b18b62b80f556da469c4809a1";
     };
     aarch64-linux = {
       url = "${baseUrl}/${version}/linux-arm64/claude";
-      sha256 = "98fbb6645712107686cffc5813b1cf9048611ebf5b7dcc2fe843cebf95ff75b2";
+      sha256 = "a15c00ae43f61525d9820ba3b7c723093228dcb5ed26c1285ca9760f7c95adf9";
     };
     x86_64-linux = {
       url = "${baseUrl}/${version}/linux-x64/claude";
-      sha256 = "d8b4eb85b7df544a72d690779048ec5eff60c1475f00cdd4f73d0c473634967b";
+      sha256 = "38f89b5acce0c658cd0145adb53b27bcd26fa046f068d858f2df98c9f0467b05";
     };
   };
 
