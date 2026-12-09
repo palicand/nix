@@ -86,7 +86,17 @@
           ControlPersist = "10m";
           Compression = true;
         };
-      };
+      }
+      # Finviz servers win001-win008 resolve only for ssh started under ~/projects/finviz.
+      // lib.listToAttrs (
+        map (n: {
+          name = "Match originalhost win00${toString n} exec \"pwd | /usr/bin/grep -qE '^%d/projects/finviz(/|$)'\"";
+          value = {
+            HostName = "45.58.33.${toString (97 + n)}";
+            User = "sysadmin";
+          };
+        }) (lib.range 1 8)
+      );
     };
 
     # Command-not-found suggestions using nix-index
