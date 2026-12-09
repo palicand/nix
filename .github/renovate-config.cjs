@@ -7,7 +7,7 @@ module.exports = {
   repositoryCache: 'enabled',
   force: { enabled: true },
   allowedCommands: [
-    '^bash pkgs/(codex|kotlin-lsp|claude-code-native)/update\\.sh v?[0-9]+\\.[0-9]+\\.[0-9]+$',
+    '^bash pkgs/(codex|kotlin-lsp|claude-code-native|cf)/update\\.sh v?[0-9]+\\.[0-9]+\\.[0-9]+$',
     '^nix flake update (herdr|brew-src)$',
   ],
   secrets: { githubToken: process.env.RENOVATE_TOKEN },

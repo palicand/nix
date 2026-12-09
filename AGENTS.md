@@ -95,6 +95,12 @@ The Homebrew executable is pinned by `brew-src`; `update-all` advances that pin.
 - When changing the Home Manager Python environment, keep the package lists in
   the main `python.withPackages` expression and both Python wrapper scripts in
   sync. Do not hard-code the current Python minor version in documentation.
+- Every new local package under `pkgs/` must also be upgraded by Renovate.
+  In the same change, add a `custom.regex` manager in `renovate.json` for its
+  `default.nix` version, a package rule whose `postUpgradeTasks` runs its
+  `update.sh {{newValue}}` (file filters cover every file the script rewrites,
+  including lockfiles), and its name to the `allowedCommands` regex in
+  `.github/renovate-config.cjs`. Use the existing `pkgs/*` entries as templates.
 
 ### Shells
 

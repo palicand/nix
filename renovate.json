@@ -79,6 +79,18 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
+        "/^pkgs/cf/default\\.nix$/"
+      ],
+      "matchStrings": [
+        "  version = \"(?<currentValue>[^\"\\s]+)\";"
+      ],
+      "depNameTemplate": "cf",
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
         "/^flake\\.nix$/"
       ],
       "matchStrings": [
@@ -172,6 +184,28 @@
           "pkgs/claude-code-native/default.nix"
         ],
         "executionMode": "update"
+      }
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDepNames": [
+        "cf"
+      ],
+      "postUpgradeTasks": {
+        "commands": [
+          "bash pkgs/cf/update.sh {{newValue}}"
+        ],
+        "fileFilters": [
+          "pkgs/cf/default.nix",
+          "pkgs/cf/package-lock.json"
+        ],
+        "executionMode": "update",
+        "installTools": {
+          "nix": {},
+          "jq": {}
+        }
       }
     },
     {
