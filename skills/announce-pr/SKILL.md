@@ -79,6 +79,7 @@ Do NOT use for:
    - Send the headline via `slack_send_message` to the chosen channel
    - Capture the returned message timestamp (`ts`)
    - For each caveat, send a `slack_send_message` reply targeting that `ts`
+   - With several PRs, repeat these three steps per PR, each as a new top-level message
 
 7. **Save the channel mapping** to memory if newly resolved this session. Reference memory, e.g.:
    ```
@@ -94,27 +95,25 @@ Do NOT use for:
 
 ## Multiple or companion PRs
 
-Sometimes one feature ships as two or more PRs (e.g. a platform half + a service half, or a stacked chain). **Never put more than one URL in a single Slack message** — Slack merges adjacent bare URLs into one combined unfurl, so the second link effectively disappears. One message, one URL, always.
+Sometimes one feature ships as two or more PRs (e.g. a platform half + a service half, or a stacked chain). **Every PR gets its own top-level channel message**, with its own headline and its own URL. A PR posted as a thread reply is hidden from anyone scanning the channel, so reviewers miss it.
 
-Structure a companion set as a thread so the halves stay grouped and each URL unfurls on its own:
+- **One top-level message per PR**, in the headline format above. Each headline carries the ISSUE-id and names its half, e.g. `ISSUE-2336: Service half: consume the workspace endpoint in the push resolver.`
+- **Post in merge order**: upstream or stacked-on PRs first.
+- **Thread each caveat under the PR it concerns.** A cross-PR caveat (deploy order, metric shift) goes once, under the PR whose merge or deploy triggers it.
 
-- **Parent message:** the one-sentence feature summary + the *primary* PR's URL on its own line (one URL only).
-- **One thread reply per additional PR:** a short clause naming that half + its URL on its own line. E.g. `Service half (service-crm-integrations): consumes the endpoint in the push resolver.` then the URL.
-- **Then** the caveats as further thread replies, one per reply as usual.
-
-Each PR link and each caveat is its own message. If the PRs are unrelated (not one feature), announce them separately with the full workflow each, rather than threading them together.
-
-When you show the plan for approval, lay the thread out explicitly so the user sees each URL lands in its own message:
+When you show the plan for approval, number the top-level messages so the user sees each PR is its own post:
 
 ```
 Channel: #dev-backend
-Message: ISSUE-2336: Resolve the workspace for Propstack property pushes.
-         https://github.com/bkbn-com/backend-platform/pull/3421
 
-Thread replies:
-  1. Service half (service-crm-integrations): consumes the endpoint.
-     https://github.com/bkbn-com/backend-services/pull/330
-  2. Deploy the platform half before/with the service half; else pushes fail closed.
+Message 1: ISSUE-2336: Resolve the workspace for Propstack property pushes.
+           https://github.com/bkbn-com/backend-platform/pull/3421
+  Thread replies: none
+
+Message 2: ISSUE-2336: Service half: consume the workspace endpoint in the push resolver.
+           https://github.com/bkbn-com/backend-services/pull/330
+  Thread replies:
+    1. Deploy after the backend-platform half; else pushes fail closed.
 
 OK to post?
 ```
@@ -138,7 +137,7 @@ The `dev-` prefix is the strong heuristic. Never guess silently — propose, get
 - Imperative or descriptive voice: "Add X", "Switch Y to Z" — not "I have added..." or "This PR will..."
 - ISSUE-id (or QA-id) prefix when the branch has one
 - URL on its own line, no Markdown brackets — Slack unfurls bare URLs cleanly
-- **Exactly one URL per message.** Two bare URLs on adjacent lines collapse into a single combined unfurl in Slack — the second link is lost. Additional PRs each get their own message (see Multiple or companion PRs).
+- **Exactly one URL per message.** Two bare URLs on adjacent lines collapse into a single combined unfurl in Slack — the second link is lost. Each additional PR gets its own top-level message (see Multiple or companion PRs).
 - No emoji, no greetings, no signature
 
 ## What counts as a caveat (thread)
@@ -172,7 +171,8 @@ Even when the user has pre-authorized announcement, show the composed message an
 - **Re-announcing** — if you already posted earlier in the session, stop.
 - **Including the PR description verbatim** — the link unfurls; the headline is the *hook*, not a copy of the body.
 - **Threading trivia** — only post a thread reply if it clears the warrant test (a DO-or-KNOW a teammate wouldn't get from the PR). Default to no caveats; renames, reformats, dep bumps, and small-PR "reviewer hints" don't qualify.
-- **Two URLs in one message** — companion PRs stacked as bare URLs on adjacent lines collapse into one unfurl and the second link is lost. One URL per message; extra PRs go as their own thread replies.
+- **Two URLs in one message** — companion PRs stacked as bare URLs on adjacent lines collapse into one unfurl and the second link is lost. One URL per message; each PR is its own top-level message.
+- **Threading a companion PR under another PR** — the threaded PR disappears from the channel. Every PR is a top-level post; only caveats go in threads.
 
 ## Red flags — stop and re-check
 
@@ -181,4 +181,5 @@ Even when the user has pre-authorized announcement, show the composed message an
 - Any caveat that survives because you bundled nitpicks (renames, reformats, dep bumps) into one "reviewer hint" → that is over-threading; drop it. If each item alone wouldn't clear the warrant test, the bundle doesn't either.
 - About to write a thread reply you can't tie to a concrete DO-or-KNOW for a teammate → STOP, leave it out
 - About to send a message body containing two or more URLs → STOP, split them; one URL per message or the unfurls merge
+- About to send a PR URL with `thread_ts` set → STOP, post it as its own top-level message
 - Caveat list is longer than 4 items → likely conflating "things to mention" with "things the reviewer must know"; trim
