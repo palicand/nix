@@ -315,7 +315,7 @@
       (graphite-cli.overrideAttrs { postInstall = ""; }) # Stacked PRs on top of GitHub
       cf-terraforming
       flarectl # Official Cloudflare CLI
-      wrangler
+      (pkgs.callPackage ../../pkgs/cf/default.nix { }) # Cloudflare cf CLI, replaces wrangler
       (pkgs.callPackage ../../pkgs/codex/default.nix { })
       inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default # Terminal multiplexer for AI coding agents
       jackett
