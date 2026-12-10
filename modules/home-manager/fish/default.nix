@@ -26,6 +26,10 @@ in
     # Herdr exposes completions through its CLI but does not install them.
     "fish/completions/herdr.fish".source = herdrFishCompletions;
 
+    # op is installed outside any profile (programs._1password), so fish never sees its completions.
+    "fish/completions/op.fish".source =
+      "${pkgs._1password-cli}/share/fish/vendor_completions.d/op.fish";
+
     # Auto-source .env files on directory change.
     # Walks up from cwd to find nearest .env, sources it, and tracks set vars
     # so they can be unset when leaving the tree.

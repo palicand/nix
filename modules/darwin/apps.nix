@@ -9,6 +9,9 @@
   nix-homebrew.extraEnv.HOMEBREW_ORIGINAL_BREW_FILE = "${config.homebrew.prefix}/bin/brew";
   nix-homebrew.extraEnv.HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS = "1";
 
+  # The 1Password app only integrates with /usr/local/bin/op; any other op earlier on PATH shadows it.
+  programs._1password.enable = true;
+
   homebrew = {
 
     enable = true;
