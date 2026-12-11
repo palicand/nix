@@ -7,7 +7,7 @@
 }:
 
 let
-  version = "1.0.0";
+  version = "1.1.0";
 in
 buildNpmPackage {
   pname = "cf";
@@ -16,7 +16,7 @@ buildNpmPackage {
 
   src = fetchurl {
     url = "https://registry.npmjs.org/cf/-/cf-${version}.tgz";
-    hash = "sha512-sTyJsNgozO6yHI7l5U1pNdshUXbiHB/bsY7RgPp2Nxx5d3tAkKkyV25+Ql5bXIRw30y5ucX1UY+Sy5qCihmyFg=";
+    hash = "sha512-c271h/ZYq/icFbb2SieCNHlY17VQWrMXHntX8lYyMTvGpL04E6MS29wRGYoq4Jm1VObW/xFMGM18a9Yp+MIgQA==";
   };
   sourceRoot = "package";
 
@@ -28,7 +28,7 @@ buildNpmPackage {
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-JOX1rnQ0VhuiAgFOjFm1SDCHUuYrMeKCiUhl+/5fzkg=";
+  npmDepsHash = lib.fakeHash;
   dontNpmBuild = true;
 
   meta = {
