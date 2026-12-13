@@ -31,11 +31,11 @@ sed -i.bak \
   -e 's|npmDepsHash = ".*";|npmDepsHash = lib.fakeHash;|' "$DEFAULT_NIX"
 rm -f "$DEFAULT_NIX.bak"
 
-# Build once with a fake hash to learn the real npm deps hash.
-DEPS_HASH=$(nix build --no-link --impure --expr \
-  "(import (builtins.getFlake \"nixpkgs\") {}).callPackage $DEFAULT_NIX {}" 2>&1 \
-  | awk '/got:/ {print $2}')
-[[ -n "$DEPS_HASH" ]] || { echo "Error: could not determine npmDepsHash" >&2; exit 1; }
+# Build once with a fake hash to learn the real npm deps hash; the build is expected to fail.
+BUILD_LOG=$(nix build --no-link --impure --expr \
+  "(import (builtins.getFlake \"nixpkgs\") {}).callPackage $DEFAULT_NIX {}" 2>&1) || true
+DEPS_HASH=$(awk '/got:/ {print $2}' <<<"$BUILD_LOG")
+[[ -n "$DEPS_HASH" ]] || { echo "$BUILD_LOG" >&2; echo "Error: could not determine npmDepsHash" >&2; exit 1; }
 sed -i.bak "s|npmDepsHash = .*;|npmDepsHash = \"$DEPS_HASH\";|" "$DEFAULT_NIX"
 rm -f "$DEFAULT_NIX.bak"
 
