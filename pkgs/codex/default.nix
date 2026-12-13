@@ -5,26 +5,26 @@
 }:
 
 let
-  version = "0.177.1";
+  version = "0.177.4";
   tag = "rust-v${version}";
   baseUrl = "https://github.com/openai/codex/releases/download/${tag}";
 
   sources = {
     aarch64-darwin = {
       url = "${baseUrl}/codex-package-aarch64-apple-darwin.tar.gz";
-      sha256 = "1a293515c27c7208504829f27ccdbdff2d67061c4d9af88f848455e9d3648d02";
+      sha256 = "3bde8796924a26ba7a424aca76c739634bad495517d605b712dbf0a1c565c32c";
     };
     x86_64-darwin = {
       url = "${baseUrl}/codex-package-x86_64-apple-darwin.tar.gz";
-      sha256 = "4a0fde4cb6eba874cf718fccb4900c7648001ad51a618ba9c5e9282ea349591e";
+      sha256 = "2e2ab7331ff23b58c2cb3a16d9e8b63ffdafe67f206b81b8f82702b06551f18b";
     };
     aarch64-linux = {
       url = "${baseUrl}/codex-package-aarch64-unknown-linux-musl.tar.gz";
-      sha256 = "0524f51c4a8a70af7d34b233fe637fb766283b6aa9803f73d4d9bbf0d8cde305";
+      sha256 = "708fa553af00bb0ced3695b4d461517a27274aa95bb0d4431061e71f962c0f94";
     };
     x86_64-linux = {
       url = "${baseUrl}/codex-package-x86_64-unknown-linux-musl.tar.gz";
-      sha256 = "adddda54e486a41e38b700771d4bb0da1a1d51cc77a2b57dbd0ebfb08f06abf3";
+      sha256 = "5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9";
     };
   };
 
