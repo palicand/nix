@@ -48,11 +48,11 @@ jobs:
           sudo mkdir -p /tmp/renovate/cache
           sudo chown -R 12021:0 /tmp/renovate
 
-      - uses: renovatebot/github-action@v48.0.2
+      - uses: renovatebot/github-action@v48.0.3
         with:
           configurationFile: .github/renovate-config.cjs
           token: ${{ secrets.RENOVATE_TOKEN }}
-          renovate-version: 45.32.2-full
+          renovate-version: 45.39.1-full
           additional-env-list: GITHUB_REPOSITORY
         env:
           RENOVATE_BINARY_SOURCE: install
