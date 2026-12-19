@@ -79,12 +79,16 @@
 
     ssh = {
       enable = true;
+      # macOS ships OpenSSH linked against an old LibreSSL and without built-in FIDO support.
+      package = pkgs.openssh;
       enableDefaultConfig = false;
       settings = {
         "*" = {
           ControlMaster = "auto";
           ControlPersist = "10m";
           Compression = true;
+          # macOS's /etc/ssh/crypto.conf prepends ecdh-sha2-nistp256, which displaces post-quantum key exchange.
+          KexAlgorithms = "^mlkem768x25519-sha256,sntrup761x25519-sha512";
         };
       }
       # Finviz servers win001-win008 resolve only for ssh started under ~/projects/finviz.
@@ -196,6 +200,16 @@
       # npm ENOENTs on $PREFIX/lib if it doesn't exist — create it.
       ensureNpmPrefix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run mkdir -p "$HOME/.npm-global/lib"
+      '';
+
+      # Each machine gets its own key so a leak means revoking one public key, not rotating every host.
+      generateSshKey = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if [ ! -e "$HOME/.ssh/id_ed25519" ]; then
+          run mkdir -p -m 700 "$HOME/.ssh"
+          run ${pkgs.openssh}/bin/ssh-keygen -q -t ed25519 -N "" \
+            -C "${config.home.username}@$(/usr/sbin/scutil --get LocalHostName)" \
+            -f "$HOME/.ssh/id_ed25519"
+        fi
       '';
 
       # home-manager dereferences symlinks when copying .app bundles into
