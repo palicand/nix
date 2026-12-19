@@ -26,7 +26,10 @@ let
   ];
 in
 {
-  home.packages = [ (pkgs.callPackage ./git-cleanup.nix { }) ];
+  home.packages = [
+    (pkgs.callPackage ./git-cleanup.nix { })
+    (pkgs.callPackage ./github-bootstrap.nix { })
+  ];
 
   home.file.".config/git/ignore-bkbn".text =
     lib.concatStringsSep "\n" (commonIgnores ++ bkbnExtraIgnores) + "\n";

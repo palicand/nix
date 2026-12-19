@@ -116,6 +116,17 @@
           touch "$out"
         '';
 
+      mkGithubBootstrapCheck =
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          githubBootstrap = pkgs.callPackage ./modules/home-manager/git/github-bootstrap.nix { };
+        in
+        pkgs.runCommand "github-bootstrap-test" { } ''
+          ${pkgs.bash}/bin/bash ${./tests/github-bootstrap.sh} ${githubBootstrap}/bin/github-bootstrap
+          touch "$out"
+        '';
+
       mkLlamaCppModuleCheck =
         system:
         let
@@ -134,6 +145,7 @@
             llama-cpp-module = mkLlamaCppModuleCheck system;
             llama-cpp-model-sync = mkLlamaCppModelSyncCheck system;
             git-cleanup = mkGitCleanupCheck system;
+            github-bootstrap = mkGithubBootstrapCheck system;
           }
           // nixpkgs.lib.optionalAttrs (system == "aarch64-darwin") {
             mac-2026 = self.darwinConfigurations.mac-2026.config.system.build.toplevel;
