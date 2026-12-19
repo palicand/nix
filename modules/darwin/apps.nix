@@ -5,9 +5,14 @@
   ...
 }:
 {
-  # nix-homebrew's launcher omits this variable required by Homebrew's startup.
-  nix-homebrew.extraEnv.HOMEBREW_ORIGINAL_BREW_FILE = "${config.homebrew.prefix}/bin/brew";
-  nix-homebrew.extraEnv.HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS = "1";
+  nix-homebrew.extraEnv = {
+    # nix-homebrew's launcher omits this variable required by Homebrew's startup.
+    HOMEBREW_ORIGINAL_BREW_FILE = "${config.homebrew.prefix}/bin/brew";
+    HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS = "1";
+    # update-report rejects nix-homebrew's fake "nix" revisions; equal SHAs mean "brew itself not updated".
+    HOMEBREW_UPDATE_BEFORE = lib.strings.replicate 40 "0";
+    HOMEBREW_UPDATE_AFTER = lib.strings.replicate 40 "0";
+  };
 
   # The 1Password app only integrates with /usr/local/bin/op; any other op earlier on PATH shadows it.
   programs._1password.enable = true;
