@@ -1,0 +1,34 @@
+onboarding = false
+
+[keys]
+focus_pane_left = ["prefix+h", "ctrl+alt+h"]
+focus_pane_down = ["prefix+j", "ctrl+alt+j"]
+focus_pane_up = ["prefix+k", "ctrl+alt+k"]
+focus_pane_right = ["prefix+l", "ctrl+alt+l"]
+previous_tab = ["prefix+p", "ctrl+alt+["]
+next_tab = ["prefix+n", "ctrl+alt+]"]
+new_tab = ["prefix+c", "ctrl+alt+c"]
+split_vertical = ["prefix+v", "ctrl+alt+d"]
+split_horizontal = ["prefix+minus", "ctrl+alt+shift+d"]
+zoom = ["prefix+z", "ctrl+alt+z"]
+
+[ui.toast]
+# Agent Notifications owns macOS banners. Herdr still plays the sounds.
+delivery = "off"
+
+[theme]
+name = "terminal"
+auto_switch = false
+
+[ui]
+agent_panel_sort = "priority"
+prompt_new_tab_name = false
+show_agent_labels_on_pane_borders = true
+
+[ui.sidebar.spaces]
+row_gap = 1
+rows = [
+  [{ token = "$space_group", bold = true }],
+  ["state_icon", "workspace"],
+  ["branch", "git_status"],
+]

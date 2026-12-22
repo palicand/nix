@@ -11,6 +11,7 @@
     ./zsh
     ./git
     ./fish
+    ./herdr
     ./skills
     ./pre-commit.nix
   ];
@@ -114,6 +115,8 @@
   };
 
   xdg.configFile = {
+    "ghostty/config.ghostty".text = "font-family = Iosevka Nerd Font Mono\n";
+
     # Add completion paths that home-manager doesn't include by default
     # Note: generateCompletions is disabled in fish/default.nix because generated
     # completions shadow real ones (which define helper functions like __fish_brew_args).
@@ -331,7 +334,6 @@
       flarectl # Official Cloudflare CLI
       (pkgs.callPackage ../../pkgs/cf/default.nix { }) # Cloudflare cf CLI, replaces wrangler
       (pkgs.callPackage ../../pkgs/codex/default.nix { })
-      inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default # Terminal multiplexer for AI coding agents
       jackett
     ];
   };

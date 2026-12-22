@@ -30,6 +30,10 @@ let
       source = "vercel-labs/skills";
       skills = [ "find-skills" ];
     }
+    {
+      source = "herdrdev/herdr";
+      skills = [ "herdr" ];
+    }
   ];
 
   homeDir = config.home.homeDirectory;

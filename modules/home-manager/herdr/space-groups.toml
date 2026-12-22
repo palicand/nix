@@ -1,0 +1,11 @@
+[groups.Personal]
+directory = "~/projects"
+
+[groups.BKBN]
+directory = "~/projects/bkbn"
+
+[groups.Finviz]
+directory = "~/projects/finviz"
+
+[groups.Diagram]
+directory = "~/projects/diagram"
