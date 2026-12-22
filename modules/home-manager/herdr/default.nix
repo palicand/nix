@@ -28,9 +28,11 @@ in
         echo "Skipping Herdr plugin: missing $plugin" >&2
         continue
       fi
-      # Herdr skips the manifest's build commands for local links.
-      run env PATH="${pkgs.rustup}/bin:/usr/bin:$PATH" cargo build --release --locked \
-        --manifest-path "$plugin/Cargo.toml" --target-dir "$plugin/target"
+      # Herdr skips local builds, and rustup finds the toolchain from the working directory.
+      (
+        cd "$plugin"
+        run env PATH="${pkgs.rustup}/bin:/usr/bin:$PATH" cargo build --release --locked --target-dir target
+      )
       run ${herdr}/bin/herdr plugin link "$plugin" --enabled
     done
     if [ -S "$HOME/.config/herdr/herdr.sock" ]; then
