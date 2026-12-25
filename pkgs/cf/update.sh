@@ -23,20 +23,15 @@ tar xzf "$WORK/cf.tgz" -C "$WORK/pkg" --strip-components=1
   command mv -f package.json.new package.json
   npm install --package-lock-only --ignore-scripts >/dev/null
 )
-cp "$WORK/pkg/package-lock.json" "$SCRIPT_DIR/package-lock.json"
+DEPS_HASH=$(nix shell --inputs-from "$SCRIPT_DIR/../.." nixpkgs#prefetch-npm-deps \
+  --command prefetch-npm-deps "$WORK/pkg/package-lock.json")
+[[ "$DEPS_HASH" =~ ^sha256-[A-Za-z0-9+/]{43}=$ ]] || { echo "Invalid npm dependency hash" >&2; exit 1; }
 
-sed -i.bak \
+sed \
   -e "s|^  version = \".*\";|  version = \"$VERSION\";|" \
   -e "s|hash = \"sha512-[^\"]*\";|hash = \"$HASH\";|" \
-  -e 's|npmDepsHash = ".*";|npmDepsHash = lib.fakeHash;|' "$DEFAULT_NIX"
-rm -f "$DEFAULT_NIX.bak"
-
-# Build once with a fake hash to learn the real npm deps hash; the build is expected to fail.
-BUILD_LOG=$(nix build --no-link --impure --expr \
-  "(import (builtins.getFlake \"nixpkgs\") {}).callPackage $DEFAULT_NIX {}" 2>&1) || true
-DEPS_HASH=$(awk '/got:/ {print $2}' <<<"$BUILD_LOG")
-[[ -n "$DEPS_HASH" ]] || { echo "$BUILD_LOG" >&2; echo "Error: could not determine npmDepsHash" >&2; exit 1; }
-sed -i.bak "s|npmDepsHash = .*;|npmDepsHash = \"$DEPS_HASH\";|" "$DEFAULT_NIX"
-rm -f "$DEFAULT_NIX.bak"
+  -e "s|npmDepsHash = .*;|npmDepsHash = \"$DEPS_HASH\";|" "$DEFAULT_NIX" > "$WORK/default.nix"
+cp "$WORK/pkg/package-lock.json" "$SCRIPT_DIR/package-lock.json"
+cp "$WORK/default.nix" "$DEFAULT_NIX"
 
 echo "Updated cf to $VERSION"

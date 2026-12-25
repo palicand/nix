@@ -44,6 +44,13 @@ jobs:
         with:
           use-flakehub: disabled
 
+      - name: Check cf dependency pins
+        run: |
+          version=$(jq -er .version pkgs/cf/package-lock.json)
+          hash=$(nix shell --inputs-from . nixpkgs#prefetch-npm-deps -c prefetch-npm-deps pkgs/cf/package-lock.json)
+          grep -Fq "version = \"$version\";" pkgs/cf/default.nix
+          grep -Fq "npmDepsHash = \"$hash\";" pkgs/cf/default.nix
+
       - name: nixfmt --check
         run: |
           nix shell nixpkgs#nixfmt-rfc-style -c sh -c '
