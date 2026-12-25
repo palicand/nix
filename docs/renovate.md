@@ -40,8 +40,11 @@ bot for this repository. The Actions runner overrides it through its global
   tag prefixes stripped. Claude Code follows its existing `latest` CDN channel.
 - Package updates call the existing `pkgs/*/update.sh` with Renovate's selected
   version and commit the refreshed platform checksums. The global command
-  allowlist accepts only the three scripts with numeric versions and the two
+  allowlist accepts only the four scripts with numeric versions and the two
   named flake updates.
+- For Cloudflare's `cf`, the runner builds `prefetch-npm-deps` from the root
+  flake pin and [mounts it and the Nix store read-only][volumes]. Renovate's
+  own Nix store uses a prefix incompatible with the public binary cache.
 - GitHub Actions and the Renovate image version are also maintained by Renovate.
   The action launches the container; `renovate-version` selects the Renovate
   version inside it. Updates to both pins [share one PR][grouping], including
@@ -67,6 +70,7 @@ availability depends on upstream metadata.
 Local `update-all` and the package update scripts remain available.
 
 [action]: https://github.com/renovatebot/github-action
+[volumes]: https://github.com/renovatebot/github-action#docker-volumes
 [grouping]: https://docs.renovatebot.com/configuration-options/#groupname
 [github-actions]: https://docs.renovatebot.com/modules/manager/github-actions/#updating-with-values-in-github-actions
 [token]: https://github.com/renovatebot/github-action#token

@@ -48,8 +48,20 @@ jobs:
           sudo mkdir -p /tmp/renovate/cache
           sudo chown -R 12021:0 /tmp/renovate
 
+      # Containerbase uses a different store prefix and cannot use cache.nixos.org.
+      - uses: DeterminateSystems/nix-installer-action@main
+      - name: Prepare cf dependency hasher
+        id: prefetch
+        run: |
+          path=$(nix build --inputs-from . nixpkgs#prefetch-npm-deps --no-link --print-out-paths)
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+
       - uses: renovatebot/github-action@v48.0.4
         with:
+          docker-volumes: |
+            /tmp:/tmp ;
+            /nix/store:/nix/store:ro ;
+            ${{ steps.prefetch.outputs.path }}/bin/prefetch-npm-deps:/usr/local/bin/prefetch-npm-deps:ro
           configurationFile: .github/renovate-config.cjs
           token: ${{ secrets.RENOVATE_TOKEN }}
           renovate-version: 45.51.3-full

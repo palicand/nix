@@ -203,7 +203,6 @@
         ],
         "executionMode": "update",
         "installTools": {
-          "nix": {},
           "jq": {}
         }
       }

@@ -23,8 +23,12 @@ tar xzf "$WORK/cf.tgz" -C "$WORK/pkg" --strip-components=1
   command mv -f package.json.new package.json
   npm install --package-lock-only --ignore-scripts >/dev/null
 )
-DEPS_HASH=$(nix shell --inputs-from "$SCRIPT_DIR/../.." nixpkgs#prefetch-npm-deps \
-  --command prefetch-npm-deps "$WORK/pkg/package-lock.json")
+if command -v prefetch-npm-deps >/dev/null; then
+  DEPS_HASH=$(prefetch-npm-deps "$WORK/pkg/package-lock.json")
+else
+  DEPS_HASH=$(nix shell --inputs-from "$SCRIPT_DIR/../.." nixpkgs#prefetch-npm-deps \
+    --command prefetch-npm-deps "$WORK/pkg/package-lock.json")
+fi
 [[ "$DEPS_HASH" =~ ^sha256-[A-Za-z0-9+/]{43}=$ ]] || { echo "Invalid npm dependency hash" >&2; exit 1; }
 
 sed \
