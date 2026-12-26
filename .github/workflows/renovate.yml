@@ -64,7 +64,7 @@ jobs:
             ${{ steps.prefetch.outputs.path }}/bin/prefetch-npm-deps:/usr/local/bin/prefetch-npm-deps:ro
           configurationFile: .github/renovate-config.cjs
           token: ${{ secrets.RENOVATE_TOKEN }}
-          renovate-version: 45.51.3-full
+          renovate-version: 45.54.6-full
           additional-env-list: GITHUB_REPOSITORY
         env:
           RENOVATE_BINARY_SOURCE: install
