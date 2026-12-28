@@ -160,13 +160,6 @@
         refreshRate: 2
     '';
 
-    "pgcli/config".text = ''
-      [main]
-      multi_line = True
-      vi = True
-      auto_expand = True
-    '';
-
     # direnv sources ~/.config/direnv/lib/*.sh before every .envrc, so a project
     # gets its own Claude Code state dir with a single `use_claude_profile` line.
     "direnv/lib/claude-profile.sh".text = ''
@@ -289,7 +282,6 @@
       tree
       yq
       yamllint
-      pgcli
       man-db
       jwt-cli
       openvpn
