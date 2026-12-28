@@ -275,7 +275,6 @@
       '')
 
       uv # Fast Python package installer and resolver
-      poetry
 
       # Rust toolchain (managed via rustup)
       rustup
@@ -328,8 +327,7 @@
       ghidra
       protobuf
       gh # GitHub CLI
-      # gt completion emits empty output in the build sandbox in 1.8.6, so installShellCompletion aborts; drop postInstall until nixpkgs fixes darwin completion generation.
-      (graphite-cli.overrideAttrs { postInstall = ""; }) # Stacked PRs on top of GitHub
+      graphite-cli # Stacked PRs on top of GitHub
       cf-terraforming
       flarectl # Official Cloudflare CLI
       (pkgs.callPackage ../../pkgs/cf/default.nix { }) # Cloudflare cf CLI, replaces wrangler
