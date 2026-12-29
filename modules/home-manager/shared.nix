@@ -36,8 +36,8 @@
     cco = "claude --model opus";
     ccs = "claude --model sonnet";
     cch = "claude --model haiku";
-    cos = "codex --model sol";
-    cot = "codex --model terra";
-    col = "codex --model luna";
+    cos = "codex --model gpt-6.2-sol";
+    cot = "codex --model gpt-6.1-terra";
+    col = "codex --model gpt-6-luna";
   };
 }
