@@ -41,7 +41,7 @@
     };
 
     # shortcut: Zig 0.16.0 fails with the current Darwin toolchain, restore follows when it builds.
-    nixpkgs-herdr.url = "github:nixos/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575";
+    nixpkgs-herdr.url = "github:nixos/nixpkgs/e61c8c574e1615115e0cbe799afceb9fec7f468b";
 
     # herdr — terminal multiplexer for AI coding agents. Not in nixpkgs; ships
     # its own flake. Pin to a release tag per upstream's install guidance.
