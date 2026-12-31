@@ -59,6 +59,22 @@
         "type": "github"
       }
     },
+    "herdr-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798450396,
+        "narHash": "sha256-FuBCUZcpHZbMOlrW3KGnwln50kbSChFu6dOEVK8UCrU=",
+        "owner": "palicand",
+        "repo": "herdr-plugins",
+        "rev": "ee9ddca5ebdf07d20cb12adddd4e4620e119c707",
+        "type": "github"
+      },
+      "original": {
+        "owner": "palicand",
+        "repo": "herdr-plugins",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -172,6 +188,7 @@
         "brew-src": "brew-src",
         "darwin": "darwin",
         "herdr": "herdr",
+        "herdr-plugins": "herdr-plugins",
         "home-manager": "home-manager",
         "nix-homebrew": "nix-homebrew",
         "nix-index-database": "nix-index-database",

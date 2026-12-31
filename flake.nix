@@ -50,6 +50,11 @@
       inputs.nixpkgs.follows = "nixpkgs-herdr";
     };
 
+    herdr-plugins = {
+      url = "github:palicand/herdr-plugins";
+      flake = false;
+    };
+
   };
 
   outputs =
