@@ -324,6 +324,7 @@
       flarectl # Official Cloudflare CLI
       (pkgs.callPackage ../../pkgs/cf/default.nix { }) # Cloudflare cf CLI, replaces wrangler
       (pkgs.callPackage ../../pkgs/codex/default.nix { })
+      (pkgs.callPackage ../../pkgs/funes/default.nix { })
       jackett
     ];
   };

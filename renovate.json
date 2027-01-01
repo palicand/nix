@@ -54,6 +54,19 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
+        "/^pkgs/funes/default\\.nix$/"
+      ],
+      "matchStrings": [
+        "  version = \"(?<currentValue>[^\"\\s]+)\";"
+      ],
+      "depNameTemplate": "huggingface/funes",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver",
+      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
         "/^pkgs/kotlin-lsp/default\\.nix$/"
       ],
       "matchStrings": [
@@ -145,6 +158,26 @@
         ],
         "fileFilters": [
           "pkgs/codex/default.nix"
+        ],
+        "executionMode": "update",
+        "installTools": {
+          "gh": {}
+        }
+      }
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDepNames": [
+        "huggingface/funes"
+      ],
+      "postUpgradeTasks": {
+        "commands": [
+          "bash pkgs/funes/update.sh {{newValue}}"
+        ],
+        "fileFilters": [
+          "pkgs/funes/default.nix"
         ],
         "executionMode": "update",
         "installTools": {
